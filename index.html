@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andre Verdenskrig - Historie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Andre Verdenskrig</h1>
+        <p class="subtitle">1939 - 1945</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('overview')">Oversikt</button>
+        <button onclick="showSection('timeline')">Tidslinje</button>
+        <button onclick="showSection('facts')">Fakta</button>
+        <button onclick="showSection('quiz')">Quiz</button>
+    </nav>
+
+    <main>
+        <section id="overview" class="content-section active">
+            <h2>Oversikt</h2>
+            <p>Andre verdenskrig var en global konflikt som varte fra 1939 til 1945. Den involverte de fleste verdens nasjoner, inkludert alle stormaktene, organisert i to motstående militære allianser: Aksemaktene og De allierte.</p>
+            
+            <div class="info-box">
+                <h3>Hovedaktører</h3>
+                <div class="allies">
+                    <h4>De allierte</h4>
+                    <ul>
+                        <li>Storbritannia</li>
+                        <li>Sovjetunionen</li>
+                        <li>USA</li>
+                        <li>Frankrike</li>
+                        <li>Kina</li>
+                    </ul>
+                </div>
+                <div class="axis">
+                    <h4>Aksemaktene</h4>
+                    <ul>
+                        <li>Tyskland</li>
+                        <li>Italia</li>
+                        <li>Japan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p>Krigen startet 1. september 1939 da Tyskland invaderte Polen, og endte 2. september 1945 med Japans kapitulasjon. Det var den dødeligste konflikten i menneskehetens historie, med anslagsvis 70-85 millioner døde.</p>
+        </section>
+
+        <section id="timeline" class="content-section">
+            <h2>Viktige hendelser</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-year">1939</div>
+                    <div class="timeline-content">
+                        <h3>Krigen begynner</h3>
+                        <p>Tyskland invaderer Polen 1. september. Storbritannia og Frankrike erklærer krig 3. september.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1940</div>
+                    <div class="timeline-content">
+                        <h3>Blitzkrieg i Vest-Europa</h3>
+                        <p>Tyskland invaderer Danmark, Norge, Nederland, Belgia og Frankrike. Evakueringen fra Dunkirk.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1941</div>
+                    <div class="timeline-content">
+                        <h3>Operasjon Barbarossa</h3>
+                        <p>Tyskland invaderer Sovjetunionen 22. juni. Japan angriper Pearl Harbor 7. desember.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1942</div>
+                    <div class="timeline-content">
+                        <h3>Vendepunkt</h3>
+                        <p>Slaget ved Stalingrad begynner. Slaget ved Midway i Stillehavet.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1944</div>
+                    <div class="timeline-content">
+                        <h3>D-dagen</h3>
+                        <p>De allierte invaderer Normandie 6. juni - den største amfibieoperasjonen i historien.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1945</div>
+                    <div class="timeline-content">
+                        <h3>Krigen slutter</h3>
+                        <p>Tyskland kapitulerer 8. mai. Japan kapitulerer 2. september etter atombombene.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="facts" class="content-section">
+            <h2>Fakta og tall</h2>
+            <div class="facts-grid">
+                <div class="fact-card" onclick="animateCard(this)">
+                    <h3>Varighet</h3>
+                    <p class="fact-number">6 år</p>
+                    <p>1. september 1939 - 2. september 1945</p>
+                </div>
+                <div class="fact-card" onclick="animateCard(this)">
+                    <h3>Døde</h3>
+                    <p class="fact-number">70-85 millioner</p>
+                    <p>Cirka 3% av verdens befolkning</p>
+                </div>
+                <div class="fact-card" onclick="animateCard(this)">
+                    <h3>Land involvert</h3>
+                    <p class="fact-number">30+</p>
+                    <p>De fleste nasjoner i verden</p>
+                </div>
+                <div class="fact-card" onclick="animateCard(this)">
+                    <h3>Holocaust</h3>
+                    <p class="fact-number">6 millioner</p>
+                    <p>Jøder drept i konsentrasjonsleirene</p>
+                </div>
+            </div>
+            <button class="random-fact-btn" onclick="showRandomFact()">Vis tilfeldig fakta</button>
+            <div id="random-fact-display" class="random-fact"></div>
+        </section>
+
+        <section id="quiz" class="content-section">
+            <h2>Test din kunnskap</h2>
+            <div class="quiz-container">
+                <div id="quiz-question" class="quiz-question"></div>
+                <div id="quiz-options" class="quiz-options"></div>
+                <div id="quiz-result" class="quiz-result"></div>
+                <button onclick="startQuiz()" class="quiz-btn">Start quiz</button>
+                <button onclick="nextQuestion()" id="next-btn" class="quiz-btn" style="display: none;">Neste spørsmål</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Historie om Andre Verdenskrig</p>
+        <p id="current-date"></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
